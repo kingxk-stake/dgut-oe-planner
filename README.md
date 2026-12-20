@@ -17,12 +17,12 @@
 ## 快速使用
 
 ### 方式一：在线体验（推荐）
-部署到 GitHub Pages 后，直接通过 `https://kingxk-stake.github.io/uni-course-planner/` 在电脑或手机浏览器中打开即可使用。
+部署到 GitHub Pages 后，直接通过 `https://kingxk-stake.github.io/dgut-oe-planner/` 在电脑或手机浏览器中打开即可使用。
 
 ### 方式二：本地离线运行
 1. 下载或克隆本仓库：
    ```bash
-   git clone https://github.com/kingxk-stake/uni-course-planner.git
+   git clone https://github.com/kingxk-stake/dgut-oe-planner.git
    ```
 2. 直接双击打开 `index.html`，无需安装 Node.js 或任何构建工具。
 
