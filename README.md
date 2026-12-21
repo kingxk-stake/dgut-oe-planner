@@ -1,5 +1,7 @@
 # 大学 4 年选课与毕业规划器（内置 DGUT 光电示例）
 
+> 🌐 **在线体验（Live Demo）**：[https://kingxk-stake.github.io/dgut-oe-planner/](https://kingxk-stake.github.io/dgut-oe-planner/)
+
 把动辄二三十页、又难翻又容易漏看的本科人才培养方案 PDF，变成一个打开就能点选、自动算学分、实时检查毕业硬门槛的纯前端交互网页。
 
 - **零依赖、无后端、不收集任何个人数据**：仅用原生 `HTML / CSS / JS` 编写，进度保存在浏览器本地 `localStorage`。
@@ -17,7 +19,7 @@
 ## 快速使用
 
 ### 方式一：在线体验（推荐）
-部署到 GitHub Pages 后，直接通过 `https://kingxk-stake.github.io/dgut-oe-planner/` 在电脑或手机浏览器中打开即可使用。
+直接访问 [https://kingxk-stake.github.io/dgut-oe-planner/](https://kingxk-stake.github.io/dgut-oe-planner/) ，电脑与手机浏览器均可直接打开使用。
 
 ### 方式二：本地离线运行
 1. 下载或克隆本仓库：
@@ -46,6 +48,13 @@
 
 3. 用生成的新 `data.js` 覆盖原文件，顺手在 `index.html` 里改一下页面标题和学院/专业名称。
 4. 打开仓库的 `Settings → Pages`，选择 `Deploy from a branch` → `main` 分支 `/ (root)` 保存，等待 1 分钟即可获得属于你专业的免费在线网址。
+
+## 迭代路线图（Roadmap）
+
+- [x] **v1.0**：路线预设、专业选修学分与 3 项硬门槛红绿灯体检、8 学期全景视图、课外/通识记账、一键复制清单与 Canvas 规划卡片导出
+- [ ] **v1.1**：支持在网页内直接粘贴/导入自定义专业 JSON 配置（无需 Fork 改代码即可试用自己的专业）
+- [ ] **v1.2**：增加学期 GPA 绩点估算器，以及个人选课进度的 JSON 导入/导出跨设备备份
+- [ ] **v2.0**：支持社区多专业模板切换（欢迎提 Issue 或 PR 贡献你所在专业的 `data.js`）
 
 ## 目录结构
 
