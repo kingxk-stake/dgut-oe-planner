@@ -1,6 +1,6 @@
 # 大学 4 年选课与毕业规划器（Uni Course Planner）
 
-> 🌐 **在线体验（Live Demo）**：[https://kingxk-stake.github.io/uni-course-planner/](https://kingxk-stake.github.io/uni-course-planner/)
+> 🌐 **在线体验（Live Demo）**：[https://kingxk-stake.github.io/uni-planner/](https://kingxk-stake.github.io/uni-planner/)
 
 把动辄二三十页、又难翻又容易漏看的本科人才培养方案 PDF，变成一个打开就能点选、自动算学分、实时检查毕业硬门槛、还能估算 GPA 的纯前端交互网页。
 
@@ -24,12 +24,12 @@
 ## 快速使用
 
 ### 方式一：在线体验（推荐）
-直接访问 [https://kingxk-stake.github.io/uni-course-planner/](https://kingxk-stake.github.io/uni-course-planner/) ，电脑与手机浏览器均可直接打开使用。
+直接访问 [https://kingxk-stake.github.io/uni-planner/](https://kingxk-stake.github.io/uni-planner/) ，电脑与手机浏览器均可直接打开使用。
 
 ### 方式二：本地离线运行
 1. 下载或克隆本仓库：
    ```bash
-   git clone https://github.com/kingxk-stake/uni-course-planner.git
+   git clone https://github.com/kingxk-stake/uni-planner.git
    ```
 2. 直接双击打开 `index.html`，无需安装 Node.js 或任何构建工具。
 
