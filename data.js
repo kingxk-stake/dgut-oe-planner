@@ -549,3 +549,52 @@ const DEFAULT_GEN_ED_ITEMS = [
     checked: true
   }
 ];
+
+// 站点与专业元信息（v1.2 支持导入任意专业 JSON 动态替换）
+const SITE_META = {
+  school: '东莞理工学院',
+  college: '电信工程与智能化学院',
+  title: 'DGUT 光电 4 年选课与毕业规划器',
+  majorName: '光电信息科学与工程',
+  majorCode: '080705',
+  degree: '理学',
+  subtitle: '光电信息科学与工程 (080705 · 理学) · 选修学分 / 硬指标体检 / 8学期全景 / 课外15分 / GPA估算',
+  footerNote: '数据依据东莞理工学院电信工程与智能化学院《光电信息科学与工程(080705)》本科人才培养方案及公开教务信息整理，仅供参考；具体开课学期、课程属性与学分认定请以学校教务系统最新通知为准。',
+  extraNote: '依据学校课外实践/知行学分管理常见分类预置，可用 + / - 调整分值或添加你的比赛/项目计划（具体认定分值以校内“课外实践学分系统”为准）。',
+  genEdNote: '培养方案表十一第 1 学期已列《音乐鉴赏》(2 分)，其余 4 学分需在选课系统/知行学院（电脑端 zxs.dgut.edu.cn / 手机端 zxs.dgut.edu.cn/h5）补足，建议关注批判与创新思维、自然科学/人文经典模块。',
+  pitfalls: [
+    {
+      title: '别漏掉 3 项选修硬门槛',
+      text: '20 学分专业选修里，必须含 AI+专业课 ≥ 1 门（如《Python人工智能》）、学科交叉课 ≥ 1 门（如《Matlab与光学仿真》或《Python人工智能》）、双语课 ≥ 1 门（仅《光传输技术与应用》标注双语，务必留意）。'
+    },
+    {
+      title: '总学分校核提醒',
+      text: '培养方案表八/表十三汇总为 157 学分，正文第九条标注毕业最低总学分不低于 161 学分，且另需 15 个课外实践学分——请每学期在教务系统核对个人实际达标线。'
+    },
+    {
+      title: '纯通识选修别乱凑',
+      text: '按学校最新培养方案说明，不可选与本专业课程相近的通识选修课，以免学分不予认定。'
+    },
+    {
+      title: '学位门类提醒',
+      text: '本专业代码 080705（电子信息类），授予的是理学学士学位；若未来有考公/国企计划，报名时记得核对岗位要求的是“专业代码”还是“工学学位”。'
+    },
+    {
+      title: '大四上别留太多选修',
+      text: '第 7 学期（大四上）还要同时做 5 学分《毕业实习》并跑秋招/考研，强烈建议在第 5、6 学期提前修满大部分选修学分。'
+    }
+  ]
+};
+
+// v1.2 默认完整配置对象（用于模板导出、恢复默认与 JSON 校验基准）
+const DEFAULT_CONFIG = {
+  version: '1.2',
+  meta: SITE_META,
+  graduationRules: GRADUATION_RULES,
+  tagMeta: TAG_META,
+  electives: ELECTIVES,
+  routePresets: ROUTE_PRESETS,
+  semesters: SEMESTERS,
+  defaultExtraItems: DEFAULT_EXTRA_ITEMS,
+  defaultGenEdItems: DEFAULT_GEN_ED_ITEMS
+};

@@ -9,12 +9,14 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div>
-        <div class="brand-eyebrow">东莞理工学院 · 电信工程与智能化学院</div>
-        <h1 class="brand-title">DGUT 光电 4 年选课与毕业规划器</h1>
-        <p class="brand-sub">光电信息科学与工程 (080705 · 理学) · 选修学分 / 硬指标体检 / 8学期全景 / 课外15分避坑</p>
+      <div class="brand-block">
+        <div id="brandEyebrow" class="brand-eyebrow">东莞理工学院 · 电信工程与智能化学院</div>
+        <h1 id="brandTitle" class="brand-title">DGUT 光电 4 年选课与毕业规划器</h1>
+        <p id="brandSubtitle" class="brand-sub">光电信息科学与工程 (080705 · 理学) · 选修学分 / 硬指标体检 / 8学期全景 / 课外15分 / GPA估算</p>
       </div>
       <div class="topbar-actions">
+        <button id="btnOpenConfig" class="btn btn-ghost" type="button">⚙️ 导入/切换专业</button>
+        <button id="btnThemeToggle" class="btn btn-ghost btn-icon" type="button" aria-label="切换深色或浅色主题" title="切换深色/浅色主题">🌓</button>
         <button id="btnCopyPlan" class="btn btn-white" type="button">📋 复制规划清单</button>
         <button id="btnExportPng" class="btn btn-ghost" type="button">🖼️ 导出规划卡片</button>
         <button id="btnReset" class="btn btn-ghost" type="button">↺ 重置</button>
@@ -26,7 +28,7 @@
     <!-- 路线选择区 -->
     <section class="section-block">
       <div class="section-header">
-        <h2 class="section-title">① 选择你的未来发展路线（一键配齐 10 门专业选修）</h2>
+        <h2 id="routesSectionTitle" class="section-title">① 选择你的未来发展路线（一键配齐专业选修）</h2>
         <span class="section-hint">选定路线后仍可下方自由微调每门课</span>
       </div>
       <div id="routesGrid" class="routes-grid"></div>
@@ -38,10 +40,10 @@
       <div class="dash-grid">
         <div>
           <div class="dash-box-title">
-            <span>专业选修学分进度（需修满 20 学分）</span>
+            <span id="electiveReqTitle">专业选修学分进度（需修满 20 学分）</span>
             <span id="electiveCountLabel">0 / 10 门</span>
           </div>
-          <div style="display:flex;align-items:baseline;gap:8px;">
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
             <span id="electiveCreditBig" class="credit-big">0 / 20 学分</span>
             <span id="electiveStatusText" style="font-size:12px;color:var(--text-light);"></span>
           </div>
@@ -52,7 +54,7 @@
 
         <div>
           <div class="dash-box-title">
-            <span>专业选修毕业 3 项硬门槛（缺一不可）</span>
+            <span id="hardRulesReqTitle">专业选修毕业硬门槛（缺一不可）</span>
             <span id="hardRulesSummary">检查中</span>
           </div>
           <div id="hardRulesPills" class="rules-pills"></div>
@@ -79,30 +81,29 @@
 
     <!-- 主视图 Tab -->
     <nav class="tabs-nav" aria-label="功能视图切换">
-      <button class="tab-btn active" data-tab="tabElectives" type="button">📚 专业选修规划 (20选10)</button>
-      <button class="tab-btn" data-tab="tabRoadmap" type="button">🗓️ 8 学期全景路线图</button>
-      <button class="tab-btn" data-tab="tabPitfalls" type="button">⚠️ 课外15分 & 通识6分避坑</button>
+      <button id="tabElectivesBtn" class="tab-btn active" data-tab="tabElectives" type="button">📚 专业选修规划</button>
+      <button id="tabRoadmapBtn" class="tab-btn" data-tab="tabRoadmap" type="button">🗓️ 8 学期全景路线图</button>
+      <button id="tabPitfallsBtn" class="tab-btn" data-tab="tabPitfalls" type="button">⚠️ 课外15分 & 通识6分避坑</button>
+      <button class="tab-btn" data-tab="tabGpa" type="button">🎓 GPA 绩点估算</button>
     </nav>
 
     <!-- Tab 1: 专业选修 -->
     <section id="tabElectives" class="tab-panel active">
       <div class="filters-bar">
-        <div id="semFilterGroup" class="filter-group">
-          <button class="chip active" data-sem="all" type="button">全部学期</button>
-          <button class="chip" data-sem="3" type="button">第3学期(大二上)</button>
-          <button class="chip" data-sem="4" type="button">第4学期(大二下)</button>
-          <button class="chip" data-sem="5" type="button">第5学期(大三上)</button>
-          <button class="chip" data-sem="6" type="button">第6学期(大三下)</button>
-          <button class="chip" data-sem="7" type="button">第7学期(大四上)</button>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="electiveSearchInput"
+            class="input search-input"
+            type="search"
+            placeholder="搜索课程名 / 代码 / 简介..."
+            aria-label="搜索专业选修课程"
+            autocomplete="off"
+          />
+          <button id="btnClearSearch" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
         </div>
-        <div id="tagFilterGroup" class="filter-group">
-          <button class="chip active" data-tag="all" type="button">全部标签</button>
-          <button class="chip" data-tag="selected" type="button">仅看已选</button>
-          <button class="chip" data-tag="ai" type="button">AI+专业课</button>
-          <button class="chip" data-tag="cross" type="button">学科交叉</button>
-          <button class="chip" data-tag="bilingual" type="button">双语课</button>
-          <button class="chip" data-tag="industry" type="button">产教融合</button>
-        </div>
+        <div id="semFilterGroup" class="filter-group"></div>
+        <div id="tagFilterGroup" class="filter-group"></div>
       </div>
       <div id="electivesGrid" class="electives-grid"></div>
     </section>
@@ -125,8 +126,8 @@
     <section id="tabPitfalls" class="tab-panel">
       <div class="two-col">
         <div class="panel-card">
-          <h3>🏅 课外实践学分规划器（需修满 15 学分）</h3>
-          <p class="panel-sub">
+          <h3 id="extraPanelTitle">🏅 课外实践学分规划器（需修满 15 学分）</h3>
+          <p id="extraPanelNote" class="panel-sub">
             依据学校课外实践/知行学分管理常见分类预置，可用 <code>+ / -</code> 调整分值或添加你的比赛/项目计划（具体认定分值以校内“课外实践学分系统”为准）。
           </p>
           <div id="extraTrackerList" class="tracker-list"></div>
@@ -139,36 +140,100 @@
 
         <div style="display:flex;flex-direction:column;gap:16px;">
           <div class="panel-card">
-            <h3>🎨 通识选修核心素养课（需修满 6 学分）</h3>
-            <p class="panel-sub">
+            <h3 id="genEdPanelTitle">🎨 通识选修核心素养课（需修满 6 学分）</h3>
+            <p id="genEdPanelNote" class="panel-sub">
               培养方案表十一第 1 学期已列《音乐鉴赏》(2 分)，其余 4 学分需在选课系统/知行学院（电脑端 <code>zxs.dgut.edu.cn</code> / 手机端 <code>zxs.dgut.edu.cn/h5</code>）补足，建议关注批判与创新思维、自然科学/人文经典模块。
             </p>
             <div id="genEdTrackerList" class="tracker-list"></div>
           </div>
 
           <div class="panel-card">
-            <h3>🚨 DGUT 光电毕业 5 大避坑清单</h3>
-            <ul class="pitfall-list">
-              <li><strong>别漏掉 3 项选修硬门槛：</strong>20 学分专业选修里，必须含 <strong>AI+专业课 ≥ 1 门</strong>（如《Python人工智能》）、<strong>学科交叉课 ≥ 1 门</strong>（如《Matlab与光学仿真》或《Python人工智能》）、<strong>双语课 ≥ 1 门</strong>（仅《光传输技术与应用》标注双语，务必留意）。</li>
-              <li><strong>总学分校核提醒：</strong>培养方案表八/表十三汇总为 <strong>157 学分</strong>，正文第九条标注毕业最低总学分不低于 <strong>161 学分</strong>，且另需 <strong>15 个课外实践学分</strong>——请每学期在教务系统核对个人实际达标线。</li>
-              <li><strong>纯通识选修别乱凑：</strong>按学校最新培养方案说明，不可选与本专业课程相近的通识选修课，以免学分不予认定。</li>
-              <li><strong>学位门类提醒：</strong>本专业代码 <code>080705</code>（电子信息类），授予的是<strong>理学学士学位</strong>；若未来有考公/国企计划，报名时记得核对岗位要求的是“专业代码”还是“工学学位”。</li>
-              <li><strong>大四上别留太多选修：</strong>第 7 学期（大四上）还要同时做 5 学分《毕业实习》并跑秋招/考研，强烈建议在第 5、6 学期提前修满大部分选修学分。</li>
-            </ul>
+            <h3 id="pitfallsPanelTitle">🚨 DGUT 光电毕业 5 大避坑清单</h3>
+            <ul id="pitfallList" class="pitfall-list"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
+    <!-- Tab 4: GPA 绩点估算 -->
+    <section id="tabGpa" class="tab-panel">
+      <div id="gpaPanelContainer"></div>
+    </section>
+
+    <footer id="footerNote" class="footer">
       数据依据东莞理工学院电信工程与智能化学院《光电信息科学与工程(080705)》本科人才培养方案及公开教务信息整理，仅供参考；具体开课学期、课程属性与学分认定请以学校教务系统最新通知为准。
     </footer>
   </main>
+
+  <!-- 导入/切换专业 & 备份弹窗 -->
+  <div id="configModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="configModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="configModalTitle" class="modal-title">⚙️ 导入 / 切换专业配置与数据备份</h2>
+          <p class="modal-subtitle">无需 Fork 代码，导入符合格式的 JSON 即可切换为任意学校/专业规划器。</p>
+        </div>
+        <button id="btnCloseConfig" class="modal-close" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. 导入任意专业 JSON -->
+        <section class="modal-section">
+          <h3 class="modal-section-title">1. 导入任意专业 JSON</h3>
+          <p class="modal-section-desc">
+            直接粘贴专业配置 JSON 或上传 <code>.json</code> 文件，校验通过后会立即生效并保存在当前浏览器本地。
+          </p>
+          <textarea
+            id="configJsonTextarea"
+            class="input modal-textarea"
+            rows="6"
+            placeholder="在此粘贴符合格式的专业配置 JSON..."
+            spellcheck="false"
+          ></textarea>
+          <div id="configImportError" class="modal-error" role="alert" hidden></div>
+          <div class="modal-actions">
+            <button id="btnApplyConfigJson" class="btn btn-primary" type="button">应用 JSON 配置</button>
+            <label class="btn btn-outline" for="configFileInput" role="button" tabindex="0">📂 选择 JSON 文件</label>
+            <input id="configFileInput" type="file" accept=".json,application/json" hidden />
+            <button id="btnDownloadConfigTemplate" class="btn btn-outline" type="button">⬇️ 导出当前配置模板</button>
+            <button id="btnRestoreDefaultConfig" class="btn btn-outline btn-danger-outline" type="button">↺ 恢复默认 DGUT 光电</button>
+          </div>
+        </section>
+
+        <!-- 2. 一键复制 AI 转换 Prompt -->
+        <section class="modal-section">
+          <h3 class="modal-section-title">2. 一键复制 AI 转换 Prompt</h3>
+          <p class="modal-section-desc">
+            把下方提示词连同你本专业的培养方案 PDF/表格一起发给任意 AI，即可生成可直接导入的 JSON。
+          </p>
+          <textarea id="aiPromptPreview" class="input modal-textarea modal-textarea-readonly" rows="5" readonly></textarea>
+          <div class="modal-actions">
+            <button id="btnCopyAiPrompt" class="btn btn-primary" type="button">📋 一键复制 AI 转换 Prompt</button>
+          </div>
+        </section>
+
+        <!-- 3. 个人进度备份与恢复 -->
+        <section class="modal-section">
+          <h3 class="modal-section-title">3. 个人进度备份与恢复</h3>
+          <p class="modal-section-desc">
+            导出包含已选课程、已修勾选、课外/通识学分、GPA 成绩及自定义专业配置的备份文件，换设备或清缓存后可随时恢复。
+          </p>
+          <div class="modal-actions">
+            <button id="btnExportBackup" class="btn btn-outline" type="button">💾 导出个人进度备份 (.json)</button>
+            <button id="btnImportBackup" class="btn btn-outline" type="button">📥 恢复备份文件</button>
+            <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <canvas id="exportCanvas" width="1080" height="1420" style="display:none;"></canvas>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="config-io.js"></script>
+  <script src="gpa.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
