@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DGUT 光电 4 年选课与毕业规划器</title>
+  <title>大学 4 年选课与毕业规划器</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-block">
-        <div id="brandEyebrow" class="brand-eyebrow">东莞理工学院 · 电信工程与智能化学院</div>
-        <h1 id="brandTitle" class="brand-title">DGUT 光电 4 年选课与毕业规划器</h1>
-        <p id="brandSubtitle" class="brand-sub">光电信息科学与工程 (080705 · 理学) · 选修学分 / 硬指标体检 / 8学期全景 / 课外15分 / GPA估算</p>
+        <div id="brandEyebrow" class="brand-eyebrow">本科专业 4 年选课与学分规划模板</div>
+        <h1 id="brandTitle" class="brand-title">大学 4 年选课与毕业规划器</h1>
+        <p id="brandSubtitle" class="brand-sub">光电信息科学与工程 (080705 · 示例方案) · 选修学分 / 硬指标体检 / 8学期全景 / 课外实践 / GPA估算</p>
       </div>
       <div class="topbar-actions">
         <button id="btnOpenConfig" class="btn btn-ghost" type="button">⚙️ 导入/切换专业</button>
@@ -128,7 +128,7 @@
         <div class="panel-card">
           <h3 id="extraPanelTitle">🏅 课外实践学分规划器（需修满 15 学分）</h3>
           <p id="extraPanelNote" class="panel-sub">
-            依据学校课外实践/知行学分管理常见分类预置，可用 <code>+ / -</code> 调整分值或添加你的比赛/项目计划（具体认定分值以校内“课外实践学分系统”为准）。
+            依据高校课外实践/第二课堂学分管理常见分类预置，可用 <code>+ / -</code> 调整分值或添加你的比赛/项目计划（具体认定分值以学校课外实践学分系统为准）。
           </p>
           <div id="extraTrackerList" class="tracker-list"></div>
           <div class="add-custom-form">
@@ -142,13 +142,13 @@
           <div class="panel-card">
             <h3 id="genEdPanelTitle">🎨 通识选修核心素养课（需修满 6 学分）</h3>
             <p id="genEdPanelNote" class="panel-sub">
-              培养方案表十一第 1 学期已列《音乐鉴赏》(2 分)，其余 4 学分需在选课系统/知行学院（电脑端 <code>zxs.dgut.edu.cn</code> / 手机端 <code>zxs.dgut.edu.cn/h5</code>）补足，建议关注批判与创新思维、自然科学/人文经典模块。
+              示例培养方案第 1 学期已列《音乐鉴赏》(2 分)，其余 4 学分需在学校选课系统/第二课堂平台补足，建议关注批判与创新思维、自然科学/人文经典模块。
             </p>
             <div id="genEdTrackerList" class="tracker-list"></div>
           </div>
 
           <div class="panel-card">
-            <h3 id="pitfallsPanelTitle">🚨 DGUT 光电毕业 5 大避坑清单</h3>
+            <h3 id="pitfallsPanelTitle">🚨 毕业选课 5 大通用避坑清单</h3>
             <ul id="pitfallList" class="pitfall-list"></ul>
           </div>
         </div>
@@ -161,7 +161,7 @@
     </section>
 
     <footer id="footerNote" class="footer">
-      数据依据东莞理工学院电信工程与智能化学院《光电信息科学与工程(080705)》本科人才培养方案及公开教务信息整理，仅供参考；具体开课学期、课程属性与学分认定请以学校教务系统最新通知为准。
+      内置示例数据依据公开本科人才培养方案整理，仅供参考；具体开课学期、课程属性与学分认定请以所在学校教务系统最新通知为准。
     </footer>
   </main>
 
@@ -196,7 +196,7 @@
             <label class="btn btn-outline" for="configFileInput" role="button" tabindex="0">📂 选择 JSON 文件</label>
             <input id="configFileInput" type="file" accept=".json,application/json" hidden />
             <button id="btnDownloadConfigTemplate" class="btn btn-outline" type="button">⬇️ 导出当前配置模板</button>
-            <button id="btnRestoreDefaultConfig" class="btn btn-outline btn-danger-outline" type="button">↺ 恢复默认 DGUT 光电</button>
+            <button id="btnRestoreDefaultConfig" class="btn btn-outline btn-danger-outline" type="button">↺ 恢复默认示例方案</button>
           </div>
         </section>
 

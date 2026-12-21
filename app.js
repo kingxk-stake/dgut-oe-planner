@@ -1,6 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'dgut_oe_planner_v2';
-  const LEGACY_STORAGE_KEY = 'dgut_oe_planner_v1';
+  const STORAGE_KEY = 'uni_course_planner_v2';
 
   const FALLBACK_CUSTOM_PRESET = {
     id: 'custom',
@@ -117,15 +116,7 @@
 
   function loadState() {
     try {
-      let raw = localStorage.getItem(STORAGE_KEY);
-      let migratedFromV1 = false;
-      if (!raw) {
-        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (legacyRaw) {
-          raw = legacyRaw;
-          migratedFromV1 = true;
-        }
-      }
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         activeConfig = DEFAULT_CONFIG;
         rebuildMaps();
@@ -133,7 +124,7 @@
       }
 
       const parsed = JSON.parse(raw);
-      const validCustom = migratedFromV1 ? null : validateConfigSafe(parsed.customConfig);
+      const validCustom = validateConfigSafe(parsed.customConfig);
       activeConfig = validCustom || DEFAULT_CONFIG;
       rebuildMaps();
 
@@ -167,14 +158,6 @@
 
       if (!['tabElectives', 'tabRoadmap', 'tabPitfalls', 'tabGpa'].includes(merged.activeTab)) {
         merged.activeTab = 'tabElectives';
-      }
-
-      if (migratedFromV1) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-        } catch {
-          // ignore
-        }
       }
 
       return merged;
@@ -1498,7 +1481,7 @@
     renderAll();
     showConfigError('');
     closeConfigModal();
-    showToast('已恢复默认 DGUT 光电培养方案');
+    showToast('已恢复默认示例培养方案');
   });
 
   document.getElementById('btnCopyAiPrompt').addEventListener('click', () => {

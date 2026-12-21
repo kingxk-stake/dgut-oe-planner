@@ -3,7 +3,7 @@
  * 暴露全局对象：window.PlannerGPA
  *
  * 支持：
- * - 5.0 制（DGUT 标准：60->1.0，线性每 10 分 +1.0）与 4.0 制（通用分段制）
+ * - 5.0 制（标准线性：60->1.0，每 10 分 +1.0）与 4.0 制（通用分段制）
  * - 加权平均分、总 GPA、分学期 GPA 统计
  * - 目标 GPA 反向推算所需剩余学分平均绩点与分数
  * - 交互式 GPA 面板渲染（防输入失焦原地更新）
@@ -118,7 +118,7 @@
       return 0.0;
     }
 
-    // 5.0 制（DGUT 标准）
+    // 5.0 制（标准线性 5.0 制）
     if (s < 60) return 0;
     return Math.round(((s - 50) / 10) * 100) / 100;
   }
@@ -593,7 +593,7 @@
         '<div class="panel-card gpa-toolbar" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
           '<div class="gpa-scale-switch" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
             '<span style="font-size:13px;font-weight:600;color:var(--text-muted);">绩点制度：</span>' +
-            '<button type="button" class="chip' + (scale === SCALE_5 ? ' active' : '') + '" data-gpa-scale="5.0">5.0 制（DGUT 默认）</button>' +
+            '<button type="button" class="chip' + (scale === SCALE_5 ? ' active' : '') + '" data-gpa-scale="5.0">5.0 制（线性默认）</button>' +
             '<button type="button" class="chip' + (scale === SCALE_4 ? ' active' : '') + '" data-gpa-scale="4.0">4.0 制（通用）</button>' +
           '</div>' +
           '<button type="button" class="btn btn-outline" data-gpa-action="clear-all"' + (stats.gradedCount === 0 ? ' disabled' : '') + '>清空所有成绩</button>' +
